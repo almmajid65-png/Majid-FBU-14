@@ -1,0 +1,164 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل الإجهاد الحراري - ماجد المحرمي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>body{font-family:'Tajawal',sans-serif;}.tr{transition:all 0.4s;}</style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col text-sm">
+
+    <header class="bg-gradient-to-r from-red-600 via-orange-500 to-amber-500 text-white shadow-md sticky top-0 z-50 py-3 px-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div>
+                <h1 class="text-lg font-black">إرشادات الإجهاد الحراري</h1>
+                <p class="text-[11px] opacity-90">دليلك الميداني التفاعلي للوقاية والسلامة</p>
+            </div>
+            <span class="text-xs font-bold bg-white/20 px-3 py-1 rounded-xl">صحة وسلامة</span>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-6xl mx-auto px-4 py-6 space-y-6 w-full">
+        
+        <!-- Simulator & Timer -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 bg-white rounded-2xl p-5 shadow-sm border tr" id="box">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="font-black text-base text-slate-950">محاكي مؤشر الحرارة والأعلام</h2>
+                    <span class="text-xs font-bold px-2 py-1 rounded-md shadow-sm" id="badge">جاري التحميل...</span>
+                </div>
+                
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-slate-700">درجة الحرارة الحالية:</span>
+                        <span class="text-2xl font-black text-slate-900" id="tVal">35°م</span>
+                    </div>
+                    <input type="range" id="slider" min="20" max="60" value="35" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-amber-500">
+                    
+                    <div class="grid grid-cols-4 gap-1.5 pt-1 text-center font-bold text-[11px]">
+                        <button onclick="setF(25)" class="p-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800">🟢 أخضر</button>
+                        <button onclick="setF(35)" class="p-2 rounded-xl bg-yellow-50 border border-yellow-200 text-yellow-800">🟡 أصفر</button>
+                        <button onclick="setF(45)" class="p-2 rounded-xl bg-orange-50 border border-orange-200 text-orange-800">🟠 برتقالي</button>
+                        <button onclick="setF(55)" class="p-2 rounded-xl bg-red-50 border border-red-200 text-red-800">🔴 أحمر</button>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 rounded-xl p-4 border mt-4 space-y-2">
+                    <p class="text-xs font-bold text-slate-900 flex gap-1"><span>💡</span><span id="act">..</span></p>
+                    <div class="grid grid-cols-2 gap-2 text-xs border-t pt-2 mt-2 font-bold">
+                        <div><span class="text-slate-400 block text-[10px]">العمل الموصى به:</span><span id="wT" class="text-slate-900"></span></div>
+                        <div><span class="text-slate-400 block text-[10px]">الراحة المطلوبة:</span><span id="rT" class="text-slate-900"></span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timer -->
+            <div class="lg:col-span-5 bg-slate-900 text-white rounded-2xl p-5 shadow-sm flex flex-col justify-between items-center relative overflow-hidden">
+                <div class="w-full flex justify-between items-center text-xs">
+                    <span class="font-bold">مؤقت المناوبات الميداني</span>
+                    <span class="px-2 py-0.5 bg-white/10 rounded font-bold text-[11px]" id="lbl">العمل</span>
+                </div>
+                <div class="my-4 text-center">
+                    <h3 class="text-4xl font-black tracking-wider tabular-nums" id="disp">45:00</h3>
+                    <p class="text-[10px] text-slate-400 mt-1" id="subDisp">متبقي على وقت الاستراحة</p>
+                </div>
+                <div class="flex gap-2 w-full">
+                    <button onclick="tog()" id="pBtn" class="flex-1 bg-amber-500 text-slate-950 font-black py-2 rounded-xl text-xs">بدء العداد</button>
+                    <button onclick="res()" class="bg-white/10 px-3 py-2 rounded-xl text-xs font-bold">🔄 تصفير</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Symptoms -->
+        <section class="bg-white rounded-2xl p-5 shadow-sm border">
+            <h3 class="font-black text-base text-slate-950 mb-3 text-center">أعراض الإجهاد الحراري والإسعاف الأولي</h3>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2">
+                <button onclick="aid('صداع شديد', 'انقل المريض لظل بارد، قدم له رشفات مياه باردة، وضع كمادات رطبة على الجبين.')" class="bg-slate-50 p-3 rounded-xl border text-center space-y-1 hover:bg-slate-100">
+                    <span class="text-2xl">💆‍♂️</span><p class="font-bold text-xs">صداع</p>
+                </button>
+                <button onclick="aid('دوار ودوخة', 'اطلب من المصاب الاستلقاء، ارفع قدميه قليلاً، ووفر تهوية مباشرة ومياه باردة.')" class="bg-slate-50 p-3 rounded-xl border text-center space-y-1 hover:bg-slate-100">
+                    <span class="text-2xl">🌀</span><p class="font-bold text-xs">دوار</p>
+                </button>
+                <button onclick="aid('تعرق مفرط', 'مؤشر لفقدان السوائل والأملاح. أوقف العمل فوراً، واذهب لمكان مظلل واشرب الماء.')" class="bg-slate-50 p-3 rounded-xl border text-center space-y-1 hover:bg-slate-100">
+                    <span class="text-2xl">💦</span><p class="font-bold text-xs">تعرق مفرط</p>
+                </button>
+                <button onclick="aid('غثيان', 'ساعد المصاب على الجلوس المريح، ضع فوط رطبة على جسمه ولا تدعه يشرب بسرعة.')" class="bg-slate-50 p-3 rounded-xl border text-center space-y-1 hover:bg-slate-100">
+                    <span class="text-2xl">🤢</span><p class="font-bold text-xs">غثيان</p>
+                </button>
+                <button onclick="aid('تسارع النبض', 'استنشاق هواء بارد، نزع معدات الحماية الشخصية الثقيلة فوراً، واستدعاء المسعف.')" class="bg-slate-50 p-3 rounded-xl border text-center space-y-1 hover:bg-slate-100">
+                    <span class="text-2xl">💓</span><p class="font-bold text-xs">تسارع نبض</p>
+                </button>
+                <button onclick="aid('إعياء عام', 'مؤشر خطير لقرب الانهيار. التوقف التام، النقل لمكان مكيف، وطلب الطوارئ الطبية.')" class="bg-slate-50 p-3 rounded-xl border text-center space-y-1 hover:bg-slate-100">
+                    <span class="text-2xl">🧘</span><p class="font-bold text-xs">تعب وإرهاق</p>
+                </button>
+            </div>
+            <div class="mt-4 bg-amber-50 border border-amber-200 rounded-xl p-4 hidden flex gap-3" id="aBox">
+                <span class="text-2xl">🚑</span>
+                <div><h4 class="font-bold text-slate-900" id="aName"></h4><p class="text-slate-700 text-xs mt-0.5" id="aDet"></p></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-950 text-slate-500 py-6 text-center border-t mt-6 space-y-2">
+        <p class="font-extrabold text-amber-400 text-xs tracking-wide bg-amber-500/10 px-4 py-1.5 rounded-full w-max mx-auto border border-amber-500/20">
+            🛠️ قام بالعمل والتصميم: ماجد المحرمي
+        </p>
+        <p class="text-[11px] text-slate-400">منظومة المراقبة والتحكم الوقائي بالإجهاد الحراري © ٢٠٢٦</p>
+    </footer>
+
+    <div id="tst" class="fixed bottom-4 right-4 left-4 md:left-auto md:w-80 bg-slate-900 text-white p-3 rounded-xl shadow-lg flex items-center gap-2 transition-all duration-300 transform translate-y-20 opacity-0 pointer-events-none z-50 text-xs">
+        <span>🔔</span><p id="tMsg"></p>
+    </div>
+
+    <script>
+        const db = [
+            { min: 20, max: 31, name: 'العلم الأخضر 🟢', c: 'border-emerald-300 bg-emerald-50/40 text-emerald-800', act: 'العمل طبيعي واعتيادي. احرص على شرب المياه بانتظام.', w: 60, r: 0, wTxt: 'مستمر', rTxt: 'حسب الحاجة' },
+            { min: 32, max: 40, name: 'العلم الأصفر 🟡', c: 'border-yellow-300 bg-yellow-50/40 text-yellow-800', act: 'زيادة شرب المياه الباردة، والراحة تحت المظلات بانتظام.', w: 45, r: 15, wTxt: '٤٥ دقيقة', rTxt: '١٥ دقيقة في الظل' },
+            { min: 41, max: 52, name: 'العلم البرتقالي 🟠', c: 'border-orange-300 bg-orange-50/40 text-orange-800', act: 'تقليص التعرض للشمس المباشرة، وزيادة أوقات الراحة بالتبريد.', w: 30, r: 30, wTxt: '٣٠ دقيقة', rTxt: '٣٠ دقيقة إجبارية' },
+            { min: 53, max: 100, name: 'العلم الأحمر 🔴', c: 'border-red-300 bg-red-50/40 text-red-800', act: 'إيقاف تام لكافة الأعمال الميدانية غير الضرورية والحرجة فوراً.', w: 15, r: 45, wTxt: '١٥ دقيقة للضرورة', rTxt: '٤٥ دقيقة تبريد فورية' }
+        ];
+
+        let curT = 35, sec = 45 * 60, run = false, intr = null, mode = 'work', curS = null;
+
+        const sld = document.getElementById('slider'), tV = document.getElementById('tVal'), bdg = document.getElementById('badge'), 
+              box = document.getElementById('box'), act = document.getElementById('act'), wT = document.getElementById('wT'), 
+              rT = document.getElementById('rT'), disp = document.getElementById('disp'), lbl = document.getElementById('lbl'), 
+              sub = document.getElementById('subDisp'), pBtn = document.getElementById('pBtn'), tst = document.getElementById('tst');
+
+        window.onload = () => { up(35); sld.addEventListener('input', (e) => up(parseInt(e.target.value))); };
+
+        function up(t) {
+            curT = t; tV.innerText = `${t}°م`; sld.value = t;
+            const s = db.find(i => t >= i.min && t <= i.max); if (!s) return; curS = s;
+            bdg.innerText = s.name; box.className = "lg:col-span-7 bg-white rounded-2xl p-5 shadow-sm border-2 tr " + s.c;
+            act.innerText = s.act; wT.innerText = s.wTxt; rT.innerText = s.rTxt;
+            if (!run) sync();
+        }
+
+        function setF(t) { up(t); tstM('🌡️ تم تحديث وضع الأعلام والمؤشرات'); }
+
+        function sync() {
+            if (mode === 'work') { sec = curS.w * 60; lbl.innerText = "فترة العمل"; lbl.className="px-2 py-0.5 bg-amber-500 text-slate-950 text-[10px] rounded font-bold"; sub.innerText = "متبقي على وقت الاستراحة"; } 
+            else { sec = curS.r * 60; lbl.innerText = "فترة الراحة"; lbl.className="px-2 py-0.5 bg-blue-500 text-white text-[10px] rounded font-bold"; sub.innerText = "متبقي على العودة للعمل"; }
+            rTmr();
+        }
+
+        function rTmr() {
+            if (sec < 0) { mode = (mode === 'work') ? 'rest' : 'work'; tstM(mode === 'rest' ? '🚨 توجه للاستراحة والترطيب فوراً' : '🛠️ العودة للعمل بحذر'); sync(); return; }
+            const m = Math.floor(sec / 60), src = sec % 60;
+            disp.innerText = (String(m).padStart(2, '0')) + ':' + (String(src).padStart(2, '0'));
+        }
+
+        function tog() { if (run) { clearInterval(intr); run = false; pBtn.innerText = "استئناف"; } else { run = true; pBtn.innerText = "إيقاف مؤقت"; intr = setInterval(() => { sec--; rTmr(); }, 1000); } }
+        function res() { clearInterval(intr); run = false; mode = 'work'; pBtn.innerText = "بدء العداد"; sync(); }
+        function aid(n, d) { document.getElementById('aName').innerText = n; document.getElementById('aDet').innerText = d; document.getElementById('aBox').classList.remove('hidden'); }
+        function tstM(m) { document.getElementById('tMsg').innerText = m; tst.classList.remove('translate-y-20','opacity-0','pointer-events-none'); setTimeout(() => tst.classList.add('translate-y-20','opacity-0','pointer-events-none'), 3000); }
+    </script>
+</body>
+</html>
+
+```
